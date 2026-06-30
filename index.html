@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyblade X Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            color: #fff;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,107,107,0.5);
+        }
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.2rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: linear-gradient(135deg, #2a2a4a 0%, #1a1a3a 100%);
+            padding: 20px;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-name {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .card-type {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .type-attack {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+        .type-defense {
+            background: linear-gradient(135deg, #48dbfb, #0abde3);
+            color: white;
+        }
+        .type-stamina {
+            background: linear-gradient(135deg, #1dd1a1, #10ac84);
+            color: white;
+        }
+        .type-balance {
+            background: linear-gradient(135deg, #feca57, #ff9f43);
+            color: white;
+        }
+        .card-description {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            margin-top: 40px;
+        }
+        .footer a {
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌀 Beyblade X Gallery 🌀</h1>
+        <p class="subtitle">Real Beyblade X Beys from the Xtreme Gear Sports System</p>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class="footer">
+        <p>Images sourced from <a href="https://beyblade.fandom.com/wiki/Beyblade_Wiki" target="_blank">Beyblade Wiki</a></p>
+    </div>
+
+    <script>
+        const beyblades = [
+            { name: "Dran Sword 3-60F", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/5/5e/DranSword_3-60F.jpeg/revision/latest/scale-to-width-down/400?cb=20230610120000", description: "The first Beyblade X release featuring Dran, the dragon-themed attack type blade with powerful smash attack capabilities." },
+            { name: "Dran Sword 3-80B", type: "Stamina", image: null, description: "A stamina variation of Dran Sword with ball bit for extended spin duration." },
+            { name: "Hells Scythe 4-60T", type: "Stamina", image: "https://static.wikia.nocookie.net/beyblade/images/8/8e/HellsScythe_4-60T.jpeg/revision/latest/scale-to-width-down/400?cb=20230610120000", description: "A balance-type blade featuring 4 curved blades that deliver strong smash attacks with excellent stamina potential." },
+            { name: "Hells Scythe 3-80B", type: "Stamina", image: null, description: "A stamina variation of Hells Scythe with ball bit." },
+            { name: "Hells Scythe 4-80LF", type: "Attack", image: null, description: "An attack variation of Hells Scythe with low flat bit for aggressive movement." },
+            { name: "Hells Scythe 3-80F", type: "Attack", image: null, description: "Special Cross Bey version of Hells Scythe with flat bit." },
+            { name: "Wizard Arrow 4-80B", type: "Stamina", image: "https://static.wikia.nocookie.net/beyblade/images/3/3c/WizardArrow_4-80B.jpeg/revision/latest/scale-to-width-down/400?cb=20230715120000", description: "A round stamina-type blade with low recoil, making it excellent for defense against attack-type combinations." },
+            { name: "Wizard Arrow 4-60N", type: "Defense", image: null, description: "A defense variation of Wizard Arrow with needle bit." },
+            { name: "Wizard Arrow 3-60T", type: "Stamina", image: null, description: "A stamina variation of Wizard Arrow with taper bit." },
+            { name: "Wizard Arrow 4-80GB", type: "Stamina", image: null, description: "A stamina variation of Wizard Arrow with gear ball bit." },
+            { name: "Knight Shield 3-80N", type: "Defense", image: "https://static.wikia.nocookie.net/beyblade/images/7/7a/KnightShield_3-80N.jpeg/revision/latest/scale-to-width-down/400?cb=20230715120000", description: "A defense-type blade featuring a shield design that provides excellent knock-out resistance and stability." },
+            { name: "Knight Shield 4-80T", type: "Stamina", image: null, description: "A stamina variation of Knight Shield with taper bit." },
+            { name: "Knight Shield 4-60LF", type: "Attack", image: null, description: "An attack variation of Knight Shield with low flat bit." },
+            { name: "Knight Shield 5-80T", type: "Stamina", image: null, description: "A stamina variation of Knight Shield with higher ratchet." },
+            { name: "Knight Lance 4-80HN", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/2/2e/KnightLance_4-80HN.jpeg/revision/latest/scale-to-width-down/400?cb=20230809120000", description: "An attack-type blade featuring lance designs that deliver powerful strikes with high recoil." },
+            { name: "Knight Lance 3-60LF", type: "Attack", image: null, description: "An attack variation of Knight Lance with low flat bit." },
+            { name: "Knight Lance 4-60GB", type: "Stamina", image: null, description: "A stamina variation of Knight Lance with gear ball bit." },
+            { name: "Leon Claw 5-60P", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/f/f4/LeonClaw_5-60P.jpeg/revision/latest/scale-to-width-down/400?cb=20230914033817", description: "A lion-themed blade with five contact points featuring claw designs, offering great mobility and speed." },
+            { name: "Leon Claw 3-80HN", type: "Attack", image: null, description: "An attack variation of Leon Claw with high needle bit." },
+            { name: "Leon Claw 0-80E", type: "Stamina", image: null, description: "A stamina variation of Leon Claw with extreme bit." },
+            { name: "Leon Crest 7-60GN", type: "Defense", image: null, description: "A lion-themed defense blade with crest design for maximum protection." },
+            { name: "Rhino Horn 3-80S", type: "Defense", image: "https://static.wikia.nocookie.net/beyblade/images/4/41/BladeRhinoHorn.png/revision/latest/scale-to-width-down/400?cb=20231014012731", description: "A rugged defense-type blade with four bumpy sections, designed to absorb impacts in the stadium center." },
+            { name: "Rhino Horn 5-80Q", type: "Defense", image: null, description: "A defense variation of Rhino Horn with quad bit." },
+            { name: "Phoenix Wing 9-60GF", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/6/6c/PhoenixWing_9-60GF.jpeg/revision/latest/scale-to-width-down/400?cb=20231210120000", description: "One of the heaviest blades in Beyblade X, featuring three upward-slanting contact points for upper attack potential." },
+            { name: "Phoenix Wing 5-80H", type: "Stamina", image: null, description: "A stamina variation of Phoenix Wing with hexa bit." },
+            { name: "Phoenix Rudder 9-70G", type: "Stamina", image: "https://static.wikia.nocookie.net/beyblade/images/5/5e/PhoenixRudder_9-70G.jpeg/revision/latest/scale-to-width-down/400?cb=20240115120000", description: "A phoenix-themed stamina blade with excellent spin duration and stable movement patterns." },
+            { name: "Phoenix Rudder 4-70LF", type: "Attack", image: null, description: "An attack variation of Phoenix Rudder with low flat bit." },
+            { name: "Phoenix Feather 2-60N", type: "Stamina", image: null, description: "A phoenix-themed stamina blade with needle bit." },
+            { name: "Shark Edge 3-60LF", type: "Attack", image: null, description: "A shark-themed attack blade with low flat bit for aggressive movement." },
+            { name: "Shark Edge 4-80N", type: "Defense", image: null, description: "A defense variation of Shark Edge with needle bit." },
+            { name: "Shark Edge 3-80F", type: "Attack", image: null, description: "An attack variation of Shark Edge with flat bit." },
+            { name: "Shark Edge 1-60Q", type: "Attack", image: null, description: "An attack variation of Shark Edge with quad bit." },
+            { name: "Shark Edge 5-60GF", type: "Attack", image: null, description: "A blue coat variation of Shark Edge with gear flat bit." },
+            { name: "Viper Tail 5-80O", type: "Stamina", image: null, description: "A snake-themed stamina blade with orb bit." },
+            { name: "Viper Tail 3-80HN", type: "Attack", image: null, description: "An attack variation of Viper Tail with high needle bit." },
+            { name: "Viper Tail 4-60F", type: "Attack", image: null, description: "An attack variation of Viper Tail with flat bit." },
+            { name: "Viper Tail 5-60F", type: "Attack", image: null, description: "An attack variation of Viper Tail with flat bit." },
+            { name: "Viper Tail 5-70D", type: "Stamina", image: null, description: "A stamina variation of Viper Tail with dome bit." },
+            { name: "Wyvern Gale 5-80GB", type: "Stamina", image: null, description: "A wyvern-themed stamina blade with gear ball bit." },
+            { name: "Wyvern Gale 3-60T", type: "Stamina", image: null, description: "A stamina variation of Wyvern Gale with taper bit." },
+            { name: "Wyvern Gale 2-60S", type: "Stamina", image: null, description: "A stamina variation of Wyvern Gale with spike bit." },
+            { name: "Wyvern Gale 0-80C", type: "Stamina", image: null, description: "A stamina variation of Wyvern Gale with cone bit." },
+            { name: "Unicorn Sting 5-60GP", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/4/4d/UnicornSting_5-60GP.jpeg/revision/latest/scale-to-width-down/400?cb=20231007120000", description: "A unicorn-themed attack blade featuring a pointed horn design for precise and powerful strikes." },
+            { name: "Unicorn Sting 3-70D", type: "Stamina", image: null, description: "A stamina variation of Unicorn Sting with dome bit." },
+            { name: "Sphinx Cowl 9-80GN", type: "Defense", image: null, description: "A sphinx-themed defense blade with gear needle bit." },
+            { name: "Sphinx Cowl 4-60HT", type: "Stamina", image: null, description: "A stamina variation of Sphinx Cowl with high taper bit." },
+            { name: "Sphinx Cowl 5-60O", type: "Stamina", image: null, description: "A stamina variation of Sphinx Cowl with orb bit." },
+            { name: "Sphinx Cowl 1-80GF", type: "Attack", image: null, description: "An attack variation of Sphinx Cowl with gear flat bit." },
+            { name: "Dran Buster 1-60A", type: "Attack", image: null, description: "A dragon-themed attack blade with buster capabilities for explosive hits." },
+            { name: "Dran Dagger 4-60R", type: "Attack", image: null, description: "A dragon-themed attack blade with rush bit." },
+            { name: "Dran Dagger 4-70P", type: "Attack", image: null, description: "An attack variation of Dran Dagger with point bit." },
+            { name: "Dran Dagger 2-80GP", type: "Attack", image: null, description: "A giant variation of Dran Dagger with gear point bit." },
+            { name: "Hells Hammer 3-70H", type: "Stamina", image: null, description: "A hell-themed stamina blade with hammer design for powerful impacts." },
+            { name: "Hells Chain 5-60HT", type: "Stamina", image: null, description: "A hell-themed stamina blade with high taper bit." },
+            { name: "Hells Chain 9-80O", type: "Stamina", image: null, description: "A stamina variation of Hells Chain with orb bit." },
+            { name: "Wizard Rod 5-70DB", type: "Balance", image: null, description: "A wizard-themed balance blade with rod design for versatile performance." },
+            { name: "Wizard Rod 1-60R", type: "Attack", image: null, description: "An attack variation of Wizard Rod with rush bit." },
+            { name: "Tyranno Beat 4-70Q", type: "Attack", image: null, description: "A dinosaur-themed attack blade with powerful beat capabilities." },
+            { name: "Tyranno Beat 3-60S", type: "Stamina", image: null, description: "A stamina variation of Tyranno Beat with spike bit." },
+            { name: "Tyranno Beat 1-60RA", type: "Attack", image: null, description: "An attack variation of Tyranno Beat with rush angle bit." },
+            { name: "Shinobi Shadow 1-80MN", type: "Stamina", image: null, description: "A ninja-themed stamina blade with shadow capabilities for stealthy battles." },
+            { name: "Shinobi Shadow 9-60LF", type: "Attack", image: null, description: "An attack variation of Shinobi Shadow with low flat bit." },
+            { name: "Shinobi Shadow 3-70GP", type: "Attack", image: null, description: "An attack variation of Shinobi Shadow with gear point bit." },
+            { name: "Shinobi Shadow 3-80F", type: "Attack", image: null, description: "An attack variation of Shinobi Shadow with flat bit." },
+            { name: "Weiss Tiger 3-60U", type: "Attack", image: null, description: "A tiger-themed attack blade featuring aggressive design for high-speed battles." },
+            { name: "Cobalt Dragoon 2-60C", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/1/1e/CobaltDragoon_2-60C.jpeg/revision/latest/scale-to-width-down/400?cb=20240713120000", description: "A dragon-themed attack blade with a unique hollowed design and cyclone bit for aggressive performance." },
+            { name: "Cobalt Drake 4-60F", type: "Attack", image: null, description: "A dragon-themed attack blade with flat bit." },
+            { name: "Black Shell 4-60D", type: "Defense", image: null, description: "A defense-type blade with a shell design for maximum protection and stability." },
+            { name: "Black Shell 9-80B", type: "Stamina", image: null, description: "A stamina variation of Black Shell with ball bit." },
+            { name: "Whale Wave 5-80E", type: "Stamina", image: null, description: "A whale-themed stamina blade with wave-like patterns for extended spin duration." },
+            { name: "Whale Wave 4-70HN", type: "Defense", image: null, description: "A defense variation of Whale Wave with high needle bit." },
+            { name: "Whale Wave 3-80GB", type: "Stamina", image: null, description: "A stamina variation of Whale Wave with gear ball bit." },
+            { name: "Whale Wave 7-60K", type: "Stamina", image: null, description: "A stamina variation of Whale Wave with knife bit." },
+            { name: "Crimson Garuda 4-70TP", type: "Attack", image: null, description: "A garuda-themed attack blade featuring crimson colors and powerful aerial attacks." },
+            { name: "Bear Scratch 5-60F", type: "Attack", image: null, description: "A bear-themed attack blade with flat bit for aggressive scratching attacks." },
+            { name: "Silver Wolf 3-80FB", type: "Balance", image: null, description: "A wolf-themed balance blade with silver design for versatile combat." },
+            { name: "Samurai Saber 2-70L", type: "Attack", image: null, description: "A samurai-themed attack blade with saber design for precise strikes." },
+            { name: "Samurai Calibur 6-70M", type: "Attack", image: "https://static.wikia.nocookie.net/beyblade/images/3/3e/SamuraiCalibur_6-70M.jpeg/revision/latest/scale-to-width-down/400?cb=20250809120000", description: "A samurai-themed balance-type blade that strikes with swords for both defense and attack capabilities." },
+            { name: "Knight Mail 3-85BS", type: "Defense", image: null, description: "A knight-themed defense blade with mail armor design for maximum durability." },
+            { name: "Ptera Swing 7-70B", type: "Stamina", image: null, description: "A pterosaur-themed stamina blade with ball bit." },
+            { name: "Impact Drake 9-60LR", type: "Attack", image: null, description: "A dragon-themed attack blade with impact capabilities for powerful hits." },
+            { name: "Shelter Drake 7-80GP", type: "Defense", image: null, description: "A dragon-themed defense blade with gear point bit." },
+            { name: "Shelter Drake 5-70O", type: "Stamina", image: null, description: "A stamina variation of Shelter Drake with orb bit." },
+            { name: "Shelter Drake 3-60D", type: "Defense", image: null, description: "A defense variation of Shelter Drake with dome bit." },
+            { name: "Ghost Circle 0-80GB", type: "Balance", image: null, description: "A ghost-themed balance blade with circle design for mysterious performance." },
+            { name: "Ghost Circle 4-60H", type: "Stamina", image: null, description: "A stamina variation of Ghost Circle with hexa bit." },
+            { name: "Golem Rock 1-60UN", type: "Defense", image: null, description: "A golem-themed defense blade with rock design for immovable stability." },
+            { name: "Scorpio Spear 0-70Z", type: "Attack", image: null, description: "A scorpion-themed attack blade with spear design for piercing attacks." },
+            { name: "Fox Brush J9-70GR", type: "Stamina", image: null, description: "A fox-themed stamina blade with gear rush bit." },
+            { name: "Fox Brush J0-80DB", type: "Stamina", image: null, description: "A stamina variation of Fox Brush with dome ball bit." },
+            { name: "Fox Brush J2-60U", type: "Attack", image: null, description: "An attack variation of Fox Brush with rush bit." },
+            { name: "Dran Brave S6-60V", type: "Attack", image: null, description: "A dragon-themed attack blade with brave design for courageous battles." },
+            { name: "Wizard Arc R4-55LO", type: "Balance", image: null, description: "A wizard-themed balance blade with arc design for magical performance." },
+            { name: "Perseus Dark B6-80W", type: "Stamina", image: null, description: "A Perseus-themed stamina blade with dark design for enduring battles." },
+            { name: "Hells Reaper T4-70K", type: "Attack", image: null, description: "A hell-themed attack blade with reaper design and knife bit." },
+            { name: "Rhino Reaper C4-55D", type: "Defense", image: null, description: "A rhino-themed defense blade with reaper design and dome bit." },
+            { name: "Hells Arc T3-85O", type: "Stamina", image: null, description: "A hell-themed stamina blade with arc design and orb bit." },
+            { name: "Leon Crest 9-80K", type: "Defense", image: null, description: "A defense variation of Leon Crest with knife bit." },
+            { name: "Dranzer Spiral 3-80T", type: "Stamina", image: null, description: "A phoenix-themed stamina blade with spiral design for spinning dominance." },
+            { name: "Driger S 4-80P", type: "Attack", image: null, description: "A tiger-themed attack blade with point bit." },
+            { name: "Aero Pegasus 3-70A", type: "Attack", image: null, description: "A pegasus-themed attack blade with flat bit." },
+            { name: "Lightning L-Drago 1-60F", type: "Attack", image: null, description: "A lightning dragon-themed attack blade with flat bit." }
+        ];
+
+        function getTypeClass(type) {
+            return `type-${type.toLowerCase()}`;
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            
+            beyblades.forEach(beyblade => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                // Use placeholder image if no image is available
+                const imageUrl = beyblade.image || `https://via.placeholder.com/400x250/2a2a4a/ffffff?text=${encodeURIComponent(beyblade.name)}`;
+                
+                card.innerHTML = `
+                    <img src="${imageUrl}" alt="${beyblade.name}" class="card-image" onerror="this.src='https://via.placeholder.com/400x250/2a2a4a/ffffff?text=Image+Not+Available'">
+                    <div class="card-content">
+                        <h3 class="card-name">${beyblade.name}</h3>
+                        <span class="card-type ${getTypeClass(beyblade.type)}">${beyblade.type}</span>
+                        <p class="card-description">${beyblade.description}</p>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        renderGallery();
+    </script>
+</body>
+</html>
